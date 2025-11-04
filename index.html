@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Form - Exportación</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+    label { display: block; margin: 10px 0 5px; font-weight: bold; }
+    input, select { width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box; }
+    button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Solicitud de Booking - Prueba</h1>
+  <form id="testForm">
+    <label for="cliente">Cliente/Destino:</label>
+    <input type="text" id="cliente" required placeholder="Ej: ClienteX / México">
+
+    <label for="monto">Monto USD:</label>
+    <input type="number" id="monto" min="0" required placeholder="Ej: 1000000">
+
+    <label for="descuento"> % Descuento:</label>
+    <select id="descuento" required>
+      <option value="">Selecciona...</option>
+      <option value="20">20%</option>
+      <option value="40">40%</option>
+    </select>
+
+    <label for="opciones">Opciones Cotización (múltiples):</label>
+    <select id="opciones" multiple required>
+      <option value="1">Opción 1</option>
+      <option value="2">Opción 2</option>
+      <option value="3">Opción 3</option>
+    </select>
+
+    <label for="adjuntos">Adjuntos (archivos):</label>
+    <input type="file" id="adjuntos" multiple>
+
+    <button type="submit">Enviar Solicitud (Prueba)</button>
+  </form>
+
+  <script>
+    document.getElementById('testForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Evita recarga de página
+
+      // Recopila datos del form
+      const datos = {
+        cliente: document.getElementById('cliente').value,
+        monto: document.getElementById('monto').value,
+        descuento: document.getElementById('descuento').value + '%',
+        opciones: Array.from(document.getElementById('opciones').selectedOptions).map(opt => opt.value),
+        adjuntos: document.getElementById('adjuntos').files.length + ' archivos'
+      };
+
+      // Simula envío (luego, aquí va código Feishu)
+      alert('¡Prueba exitosa!\nDatos enviados:\n' + JSON.stringify(datos, null, 2) + '\n\nPróximo: Integrar con Base y Approval.');
+
+      // Opcional: Limpia form para nueva prueba
+      this.reset();
+    });
+  </script>
+</body>
+</html>
